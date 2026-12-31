@@ -75,6 +75,72 @@ footer{background:#17231e;color:#dce4dc;padding:40px 0 25px}.footer-top{display:
 #explorar .discipline .arrow:after{content:"Abrir categoría";font-size:10px;letter-spacing:.04em;font-weight:800}
 #sumate .join .btn{cursor:default;white-space:normal;text-align:center}
 @media(max-width:700px){.source-note{font-size:9px}}
+
+/* RELEASE 2.0.0 · identidad visual para todas las disciplinas */
+header .nav{position:relative;padding-top:7px}
+.version-marker{position:absolute;right:0;top:3px;display:flex;align-items:center;gap:6px;padding:4px 8px;border:1px solid #c8cfc4;border-radius:0 0 8px 8px;background:#e7e9df;color:#526055;font-size:8px;letter-spacing:.12em;font-weight:850;line-height:1;z-index:3}
+.version-marker strong{font-size:10px;color:#263a32;letter-spacing:.04em}
+.version-marker i{font-style:normal;color:#8a9388;font-size:7px;letter-spacing:.06em}
+.navlinks{padding-top:10px}
+.discipline{isolation:isolate;min-height:174px!important;padding:21px!important;border-color:#d9d9ce;background:linear-gradient(145deg,#fffefa 0%,#f5f2e9 100%);box-shadow:0 5px 18px #263a3208}
+.discipline:before{content:"";position:absolute;z-index:-1;width:112px;height:112px;right:-25px;bottom:-38px;border-radius:50%;border:1px solid #b9c6b2;box-shadow:0 0 0 13px #d9e0d51c,0 0 0 27px #d9e0d512;transition:transform .35s,background .35s}
+.discipline:after{position:absolute;right:19px;bottom:17px;font-size:34px;line-height:1;color:#8c9b8d;opacity:.72;font-family:Georgia,serif}
+.discipline:nth-child(1):after{content:"♫"}
+.discipline:nth-child(2):after{content:"✳"}
+.discipline:nth-child(3):after{content:"◉"}
+.discipline:nth-child(4):after{content:"❞"}
+.discipline:nth-child(5):after{content:"✧"}
+.discipline:nth-child(6):after{content:"⌘"}
+.discipline:nth-child(7):after{content:"▶"}
+.discipline:nth-child(8):after{content:"⌂"}
+.discipline:hover:before{transform:scale(1.18);background:#dfe8d7}
+.discipline .num{font-size:9px;letter-spacing:.16em}
+.discipline h3{font-size:23px!important;max-width:85%;position:relative;z-index:1}
+.discipline p{max-width:88%;line-height:1.4;position:relative;z-index:1}
+.discipline-tags{display:block;max-width:90%;margin-top:9px;color:#788277;font-size:9px;font-weight:750;letter-spacing:.015em;line-height:1.5;position:relative;z-index:1}
+#explorar .discipline .arrow:after{content:"Explorar";font-size:9px;letter-spacing:.08em;text-transform:uppercase}
+#explorar .discipline .arrow{right:15px;top:15px}
+.artist-card{box-shadow:0 7px 22px #263a3209}
+.artist-cover{height:172px}
+.artist-cover:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#ffffff13 36%,transparent 37%,transparent 62%,#ffffff0d 63%,transparent 64%);opacity:.8}
+.artist-cover .monogram{font-family:Georgia,serif;font-weight:500;font-size:64px}
+.artist-info{padding:21px}
+.artist-info h3{font-size:27px}
+.artist-meta{letter-spacing:.14em}
+.visual-gallery{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.visual-card{box-shadow:0 8px 22px #263a3209;transition:transform .22s,box-shadow .22s}
+.visual-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.visual-card .image-link{aspect-ratio:5/4;position:relative}
+.visual-card .image-link:after{content:"";position:absolute;inset:0;border:1px solid #ffffff26;pointer-events:none}
+.visual-copy{padding:17px}
+.visual-copy small{letter-spacing:.15em}
+.visual-copy h3{font-size:18px;line-height:1.12}
+.visual-copy p{line-height:1.5}
+.section-head{margin-bottom:34px}
+.section-head h2{max-width:720px}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #b96f4c;outline-offset:3px}
+.collection summary{min-height:64px}
+.archive-card{transition:transform .2s,border-color .2s}
+.archive-card:hover{transform:translateY(-2px);border-color:#839889}
+@media(max-width:900px){.visual-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.artist-cover{height:155px}}
+@media(max-width:640px){
+ header .nav{padding-top:0}
+ .version-marker{top:2px;right:52px;padding:4px 6px;font-size:7px}
+ .version-marker i{display:none}
+ .navlinks{padding-top:0}
+ #explorar .discipline{min-height:168px!important;padding:15px!important}
+ #explorar .discipline h3{font-size:18px!important}
+ .discipline-tags{font-size:8px;max-width:100%;padding-right:4px}
+ .discipline:after{font-size:27px;right:12px;bottom:12px}
+ .artist-cover{height:145px}
+ .artist-info{padding:17px}
+ .artist-info h3{font-size:24px}
+ .visual-gallery{gap:10px}
+ .visual-copy{padding:12px}
+ .visual-copy h3{font-size:15px}
+}
+@media(max-width:380px){.version-marker strong{font-size:9px}.version-marker{right:48px}.discipline-tags{font-size:7px}}
+
 </style>
 </head>
 <body>
@@ -83,6 +149,7 @@ footer{background:#17231e;color:#dce4dc;padding:40px 0 25px}.footer-top{display:
 <a class="brand" href="#" aria-label="MADE IN CHÁÑAR, inicio">MADE IN <span>CHÁÑAR · CULTURA LOCAL</span></a>
 <nav class="navlinks" id="navLinks" aria-label="Navegación principal"><a href="#explorar">Categorías</a><a href="#artistas">Personas y proyectos</a><a href="#colecciones">Colecciones</a><a href="#historias">Historias</a><a href="#agenda">Agenda</a><a href="#sumate">Participar</a></nav>
 <a class="nav-cta" href="#sumate">SUMÁ TU CULTURA ↗</a><button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+<span class="version-marker" aria-label="Versión 2.0.0">VERSIÓN <strong>2.0.0</strong><i>31 DIC 2026</i></span>
 </div></header>
 <main id="contenido">
 <section class="hero"><div class="wrap hero-grid">
@@ -90,16 +157,16 @@ footer{background:#17231e;color:#dce4dc;padding:40px 0 25px}.footer-top{display:
 <div class="hero-art" aria-hidden="true"><div class="orbit"><div class="orbit-core">MADE IN<small>CHÁÑAR</small></div><span class="orbit-label one">MÚSICA</span><span class="orbit-label two">DANZA</span><span class="orbit-label three">ARTES</span><span class="orbit-label four">HISTORIAS</span></div></div>
 </div></section>
 <div class="trustbar"><div class="wrap trust-inner"><strong>La cultura local tiene muchas voces.</strong><span>Descubrimiento · Visibilidad · Memoria · Conexión</span></div></div>
-<section class="section compact" id="explorar"><div class="wrap"><div class="section-head"><div><div class="kicker">01 / Elegí una categoría</div><h2>Entrá por lo que te interesa.</h2></div><p>Una portada breve. El contenido se organiza por disciplinas y, dentro de cada una, por colecciones específicas.</p></div>
+<section class="section compact" id="explorar"><div class="wrap"><div class="section-head"><div><div class="kicker">01 / Elegí una categoría</div><h2>Entrá por lo que te interesa.</h2></div><p>Un mapa de lenguajes creativos para descubrir artistas, obras, procesos, espacios y expresiones. Cada categoría reúne distintas formas de crear y compartir cultura.</p></div>
 <div class="discipline-grid" id="disciplineGrid">
-<a class="discipline" href="#artistas" data-discipline="Música"><span class="num">01 / ESCUCHAR</span><div><h3>Música</h3><p>Bandas, solistas y proyectos musicales.</p></div><span class="arrow">↗</span></a>
-<a class="discipline" href="#artistas" data-discipline="Danza"><span class="num">02 / MOVER</span><div><h3>Danza</h3><p>Academias, ballets y bailarines.</p></div><span class="arrow">↗</span></a>
-<a class="discipline" href="#artistas" data-discipline="Artes visuales"><span class="num">03 / MIRAR</span><div><h3>Artes visuales</h3><p>Pintura, dibujo, mural y fotografía.</p></div><span class="arrow">↗</span></a>
-<a class="discipline" href="#artistas" data-discipline="Letras"><span class="num">04 / LEER</span><div><h3>Poesía y letras</h3><p>Poemas, libros, autores y publicaciones.</p></div><span class="arrow">↗</span></a>
-<a class="discipline" href="#artistas" data-discipline="Teatro y escena"><span class="num">05 / REPRESENTAR</span><div><h3>Teatro y escena</h3><p>Teatro, títeres y expresión escénica.</p></div><span class="arrow">↗</span></a>
-<a class="discipline" href="#artistas" data-discipline="Artesanías y oficios"><span class="num">06 / CREAR</span><div><h3>Artesanías</h3><p>Oficios, objetos y saberes creativos.</p></div><span class="arrow">↗</span></a>
-<a class="discipline" href="#artistas" data-discipline="Audiovisual"><span class="num">07 / REGISTRAR</span><div><h3>Audiovisual</h3><p>Cine, video y producción creativa.</p></div><span class="arrow">↗</span></a>
-<a class="discipline" href="#colecciones"><span class="num">08 / RECORDAR</span><div><h3>Memoria cultural</h3><p>Historias, documentos y patrimonio vivo.</p></div><span class="arrow">↗</span></a>
+<a class="discipline" href="#artistas" data-discipline="Música"><span class="num">01 / ESCUCHAR</span><div><h3>Música</h3><p>Bandas, solistas y proyectos musicales.</p><span class="discipline-tags">Rock · Folklore · Popular · Encuentros</span></div><span class="arrow">↗</span></a>
+<a class="discipline" href="#artistas" data-discipline="Danza"><span class="num">02 / MOVER</span><div><h3>Danza</h3><p>Academias, ballets y bailarines.</p><span class="discipline-tags">Folklore · Contemporánea · Urbana · Formación</span></div><span class="arrow">↗</span></a>
+<a class="discipline" href="#artistas" data-discipline="Artes visuales"><span class="num">03 / MIRAR</span><div><h3>Artes visuales</h3><p>Pintura, dibujo, mural y fotografía.</p><span class="discipline-tags">Pintura · Muralismo · Foto · Escultura</span></div><span class="arrow">↗</span></a>
+<a class="discipline" href="#artistas" data-discipline="Letras"><span class="num">04 / LEER</span><div><h3>Poesía y letras</h3><p>Poemas, libros, autores y publicaciones.</p><span class="discipline-tags">Poesía · Narrativa · Libros · Oralidad</span></div><span class="arrow">↗</span></a>
+<a class="discipline" href="#artistas" data-discipline="Teatro y escena"><span class="num">05 / REPRESENTAR</span><div><h3>Teatro y escena</h3><p>Teatro, títeres y expresión escénica.</p><span class="discipline-tags">Teatro · Títeres · Circo · Performance</span></div><span class="arrow">↗</span></a>
+<a class="discipline" href="#artistas" data-discipline="Artesanías y oficios"><span class="num">06 / CREAR</span><div><h3>Artesanías</h3><p>Oficios, objetos y saberes creativos.</p><span class="discipline-tags">Cerámica · Textil · Madera · Metal</span></div><span class="arrow">↗</span></a>
+<a class="discipline" href="#artistas" data-discipline="Audiovisual"><span class="num">07 / REGISTRAR</span><div><h3>Audiovisual</h3><p>Cine, video y producción creativa.</p><span class="discipline-tags">Documental · Cortos · Animación · Foto</span></div><span class="arrow">↗</span></a>
+<a class="discipline" href="#colecciones"><span class="num">08 / RECORDAR</span><div><h3>Memoria cultural</h3><p>Historias, documentos y patrimonio vivo.</p><span class="discipline-tags">Archivo · Patrimonio · Testimonios · Lugares</span></div><span class="arrow">↗</span></a>
 </div></div></section>
 <section class="section compact" id="artistas"><div class="wrap"><div class="section-head"><div><div class="kicker">02 / Directorio cultural</div><h2>Personas detrás de las obras.</h2></div><p>Buscá por nombre, disciplina o estilo. Las fichas se publican con información revisada y autorización de sus protagonistas.</p></div>
 <div class="controls"><label class="searchbox"><span>⌕</span><input id="searchInput" type="search" placeholder="Buscar artistas, bandas, obras o palabras…" aria-label="Buscar artistas y proyectos"></label><select class="select" id="disciplineSelect" aria-label="Filtrar por disciplina"><option value="Todas">Todas las disciplinas</option><option>Música</option><option>Danza</option><option>Artes visuales</option><option>Letras</option><option>Teatro y escena</option><option>Artesanías y oficios</option><option>Audiovisual</option></select><select class="select" id="statusSelect" aria-label="Filtrar por estado"><option value="Todos">Todos los registros</option><option value="Verificado">Información documentada</option><option value="Por confirmar">En revisión</option></select></div>
