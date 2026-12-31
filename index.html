@@ -81,9 +81,9 @@ footer{background:#17231e;color:#dce4dc;padding:40px 0 25px}.footer-top{display:
 <div class="trustbar"><div class="wrap trust-inner"><strong>La cultura local tiene muchas voces.</strong><span>Descubrimiento · Visibilidad · Memoria · Conexión</span></div></div>
 <section class="section compact" id="explorar"><div class="wrap"><div class="section-head"><div><div class="kicker">01 / Elegí una categoría</div><h2>Entrá por lo que te interesa.</h2></div><p>Una portada breve. El contenido se organiza por disciplinas y, dentro de cada una, por colecciones específicas.</p></div>
 <div class="discipline-grid" id="disciplineGrid">
-<a class="discipline" href="#escuchar" data-discipline="Música"><span class="num">01 / ESCUCHAR</span><div><h3>Música</h3><p>Bandas, solistas y proyectos musicales.</p></div><span class="arrow">↗</span></a>
+<a class="discipline" href="#artistas" data-discipline="Música"><span class="num">01 / ESCUCHAR</span><div><h3>Música</h3><p>Bandas, solistas y proyectos musicales.</p></div><span class="arrow">↗</span></a>
 <a class="discipline" href="#artistas" data-discipline="Danza"><span class="num">02 / MOVER</span><div><h3>Danza</h3><p>Academias, ballets y bailarines.</p></div><span class="arrow">↗</span></a>
-<a class="discipline" href="#muestras" data-discipline="Artes visuales"><span class="num">03 / MIRAR</span><div><h3>Artes visuales</h3><p>Pintura, dibujo, mural y fotografía.</p></div><span class="arrow">↗</span></a>
+<a class="discipline" href="#artistas" data-discipline="Artes visuales"><span class="num">03 / MIRAR</span><div><h3>Artes visuales</h3><p>Pintura, dibujo, mural y fotografía.</p></div><span class="arrow">↗</span></a>
 <a class="discipline" href="#artistas" data-discipline="Letras"><span class="num">04 / LEER</span><div><h3>Poesía y letras</h3><p>Poemas, libros, autores y publicaciones.</p></div><span class="arrow">↗</span></a>
 <a class="discipline" href="#artistas" data-discipline="Teatro y escena"><span class="num">05 / REPRESENTAR</span><div><h3>Teatro y escena</h3><p>Teatro, títeres y expresión escénica.</p></div><span class="arrow">↗</span></a>
 <a class="discipline" href="#artistas" data-discipline="Artesanías y oficios"><span class="num">06 / CREAR</span><div><h3>Artesanías</h3><p>Oficios, objetos y saberes creativos.</p></div><span class="arrow">↗</span></a>
@@ -180,10 +180,11 @@ const grid=document.getElementById("artistGrid"),search=document.getElementById(
 function safeText(v){return String(v??"")}
 function renderArtists(){
  const q=search.value.trim().toLocaleLowerCase("es"),d=discipline.value,s=status.value;
- const shown=artists.filter(a=>(d==="Todas"||a.discipline===d)&&(s==="Todos"||a.status===s)&&[a.name,a.discipline,a.genre,a.location,a.description,a.history].join(" ").toLocaleLowerCase("es").includes(q));
+ const chosen=d!=="Todas"||q.length>0||s!=="Todos";
+ const shown=chosen?artists.filter(a=>(d==="Todas"||a.discipline===d)&&(s==="Todos"||a.status===s)&&[a.name,a.discipline,a.genre,a.location,a.description,a.history].join(" ").toLocaleLowerCase("es").includes(q)):[];
  grid.replaceChildren();
- count.textContent=shown.length+" "+(shown.length===1?"proyecto visible":"proyectos visibles")+" · "+artists.length+" registros cargados";
- if(!shown.length){const e=document.createElement("div");e.className="empty";e.textContent="No encontramos coincidencias. Probá otra búsqueda o disciplina.";grid.append(e);return}
+ count.textContent=chosen?shown.length+" "+(shown.length===1?"proyecto visible":"proyectos visibles")+" · "+artists.length+" registros en el archivo":artists.length+" registros organizados por categoría";
+ if(!shown.length){const e=document.createElement("div");e.className="empty";e.textContent=chosen?"No encontramos coincidencias. Probá otra búsqueda o disciplina.":"Elegí una categoría arriba o escribí un nombre para abrir el directorio cultural.";grid.append(e);return}
  shown.forEach(a=>{
   const card=document.createElement("article");card.className="artist-card";
   const cover=document.createElement("div");cover.className="artist-cover "+a.cover;
