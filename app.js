@@ -1,6 +1,8 @@
 (() => {
   "use strict";
-  const data = window.MADE_IN_CHANAR || { artists: [], notices: [] };
+
+  const DATA = window.MADE_IN_CHANAR || {};
+  const TERRITORY = "San Patricio del Chañar";
   const $ = (selector, root = document) => root.querySelector(selector);
   const artistGrid = $("#artistGrid");
   const noticeGrid = $("#noticeGrid");
@@ -9,73 +11,137 @@
   let activeDiscipline = "all";
   let activeNotice = "all";
 
-  const safe = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
-  const empty = (title, message, symbol = "✳") => `<div class="empty-state"><div class="empty-symbol">${symbol}</div><h3>${safe(title)}</h3><p>${safe(message)}</p></div>`;
-  const initials = name => String(name || "CH").trim().split(/\s+/).slice(0,2).map(word => word[0] || "").join("").toUpperCase();
+  const text = value => String(value ?? "");
+  const safe = value => text(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  }[char]));
+  const normalize = value => text(value).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("es-AR").trim();
+  const validUrl = value => {
+    try {
+      const url = new URL(value);
+      return ["https:", "http:"].includes(url.protocol) ? url.href : "";
+    } catch { return ""; }
+  };
+  const externalLink = (url, label) => {
+    const href = validUrl(url);
+    return href ? `<a href="${safe(href)}" target="_blank" rel="noopener noreferrer">${safe(label)} ↗</a>` : "";
+  };
+  const empty = (title, message, symbol = "✳") =>
+    `<div class="empty-state"><div class="empty-symbol">${symbol}</div><h3>${safe(title)}</h3><p>${safe(message)}</p></div>`;
+  const initials = name => text(name || "CH").trim().split(/\s+/).slice(0,2).map(word => word[0] || "").join("").toUpperCase();
+  const publishedArtists = () => (Array.isArray(DATA.artists) ? DATA.artists : []).filter(item =>
+    item && item.status === "published" && item.name && item.category
+  );
+  const publishedNotices = () => (Array.isArray(DATA.notices) ? DATA.notices : []).filter(item =>
+    item && item.status === "published" && item.title && item.territory === TERRITORY
+  );
 
   function renderArtists() {
-    const query = artistSearch.value.trim().toLocaleLowerCase("es-AR");
-    const list = (data.artists || []).filter(person => {
-      const text = [person.name, person.discipline, person.description, ...(person.tags || [])].join(" ").toLocaleLowerCase("es-AR");
-      return (activeDiscipline === "all" || person.category === activeDiscipline) && text.includes(query) && person.status === "published";
+    const query = normalize(artistSearch.value);
+    const list = publishedArtists().filter(person => {
+      const searchText = normalize([
+        person.name, person.discipline, person.short, person.description,
+        ...(Array.isArray(person.tags) ? person.tags : [])
+      ].join(" "));
+      return (activeDiscipline === "all" || person.category === activeDiscipline) && searchText.includes(query);
     });
-    $("#artistCount").textContent = list.length ? `${list.length} perfiles publicados` : "Directorio cultural en construcción";
-    artistGrid.innerHTML = list.length ? list.map((person, index) => `
-      <article class="artist-card" tabindex="0" role="button" data-artist="${safe(person.id)}" aria-label="Ver perfil de ${safe(person.name)}">
-        <div class="artist-visual">${person.image ? `<img src="${safe(person.image)}" alt="" loading="lazy">` : `<span>${safe(initials(person.name))}</span>`}</div>
-        <div class="artist-info"><span class="card-kicker">${safe(person.discipline || "Exponente cultural")}</span><span class="card-arrow">↗</span><h3>${safe(person.name)}</h3><p>${safe(person.short || person.description || "Perfil cultural de San Patricio del Chañar.")}</p></div>
-      </article>`).join("") : empty("La escena se está preparando", "Estamos reuniendo y revisando las primeras presentaciones de artistas y grupos de San Patricio del Chañar. Muy pronto vas a encontrar nuevas voces y proyectos acá.");
-    artistGrid.querySelectorAll("[data-artist]").forEach(card => {
-      const open = () => showArtist(card.dataset.artist);
-      card.addEventListener("click", open);
-      card.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); open(); } });
-    });
+
+    $("#artistCount").textContent = list.length
+      ? `${list.length} ${list.length === 1 ? "perfil publicado" : "perfiles publicados"}`
+      : "Directorio cultural en construcción";
+
+    artistGrid.innerHTML = list.length ? list.map(person => `
+      <button class="artist-card" type="button" data-artist="${safe(person.id)}" aria-label="Ver perfil de ${safe(person.name)}">
+        <div class="artist-visual">${validUrl(person.image) ? `<img src="${safe(validUrl(person.image))}" alt="" loading="lazy" decoding="async">` : `<span>${safe(initials(person.name))}</span>`}</div>
+        <div class="artist-info"><span class="card-kicker">${safe(person.discipline || "Exponente cultural")}</span><span class="card-arrow" aria-hidden="true">↗</span><h3>${safe(person.name)}</h3><p>${safe(person.short || person.description || "Exponente cultural de San Patricio del Chañar.")}</p></div>
+      </button>`).join("")
+      : empty("La escena se está preparando", "Estamos reuniendo y revisando las primeras presentaciones de artistas y grupos de San Patricio del Chañar. Muy pronto vas a encontrar nuevas voces y proyectos acá.");
+
+    artistGrid.querySelectorAll("[data-artist]").forEach(card =>
+      card.addEventListener("click", () => showArtist(card.dataset.artist))
+    );
   }
 
   function showArtist(id) {
-    const person = (data.artists || []).find(item => item.id === id && item.status === "published");
+    const person = publishedArtists().find(item => item.id === id);
     if (!person) return;
-    $("#dialogContent").innerHTML = `<div class="dialog-body"><span class="card-kicker">${safe(person.discipline || "Exponente cultural")}</span><h2 id="dialogTitle">${safe(person.name)}</h2><p>${safe(person.description || "")}</p>${person.video ? `<p><a href="${safe(person.video)}" target="_blank" rel="noopener">Ver material audiovisual ↗</a></p>` : ""}${person.contact ? `<p><a href="${safe(person.contact)}" target="_blank" rel="noopener">Contacto / redes ↗</a></p>` : ""}</div>`;
-    dialog.showModal();
+    const image = validUrl(person.image);
+    const video = externalLink(person.video, "Ver material audiovisual");
+    const contact = externalLink(person.contact, "Contacto y redes");
+    $("#dialogContent").innerHTML = `
+      <div class="dialog-body">
+        <span class="card-kicker">${safe(person.discipline || "Exponente cultural")}</span>
+        <h2 id="dialogTitle">${safe(person.name)}</h2>
+        ${image ? `<img class="dialog-image" src="${safe(image)}" alt="Imagen de ${safe(person.name)}">` : ""}
+        <p>${safe(person.description || person.short || "")}</p>
+        <div class="dialog-links">${video}${contact}</div>
+      </div>`;
+    if (!dialog.open) dialog.showModal();
+  }
+
+  function formatDate(item) {
+    if (item.dateLabel) return item.dateLabel;
+    if (!item.date) return "NOVEDAD CULTURAL";
+    const date = new Date(`${item.date}T12:00:00`);
+    if (Number.isNaN(date.getTime())) return "NOVEDAD CULTURAL";
+    return new Intl.DateTimeFormat("es-AR", { day:"2-digit", month:"short", year:"numeric" }).format(date).toUpperCase();
   }
 
   function renderNotices() {
-    const now = new Date();
-    const list = (data.notices || []).filter(item => {
-      const text = [item.title, item.description, item.kind, item.category].join(" ").toLocaleLowerCase("es-AR");
-      const inTerritory = item.territory === "San Patricio del Chañar";
-      const valid = item.status === "published" && inTerritory && (!item.expiresAt || new Date(item.expiresAt) >= now);
-      return valid && (activeNotice === "all" || item.kind === activeNotice);
-    }).sort((a,b) => (a.date || "9999").localeCompare(b.date || "9999"));
+    const today = new Date();
+    today.setHours(0,0,0,0);
+    const list = publishedNotices().filter(item => {
+      const expiry = item.expiresAt ? new Date(`${item.expiresAt}T23:59:59`) : null;
+      const notExpired = !expiry || (!Number.isNaN(expiry.getTime()) && expiry >= today);
+      return notExpired && (activeNotice === "all" || item.kind === activeNotice);
+    }).sort((a,b) => {
+      const dateA = a.date || "9999-12-31";
+      const dateB = b.date || "9999-12-31";
+      return dateA.localeCompare(dateB);
+    });
+
     noticeGrid.innerHTML = list.length ? list.map(item => `
-      <article class="notice-card"><span class="card-kicker">${safe(item.label || item.kind || "Cultura local")}</span><h3>${safe(item.title)}</h3><p>${safe(item.description || "")}</p><div class="notice-meta">${safe(item.dateLabel || "NOVEDAD CULTURAL")}${item.venue ? " · " + safe(item.venue) : ""}</div></article>`).join("") : empty("El pizarrón está esperando novedades", "Acá aparecerán eventos, talleres, muestras, lanzamientos y convocatorias culturales de San Patricio del Chañar.", "✳");
+      <article class="notice-card">
+        <span class="card-kicker">${safe(item.label || item.kind || "Cultura local")}</span>
+        <h3>${safe(item.title)}</h3>
+        <p>${safe(item.description || "")}</p>
+        <div class="notice-meta">${safe(formatDate(item))}${item.venue ? " · " + safe(item.venue) : ""}</div>
+        ${validUrl(item.link) ? `<a class="notice-open" href="${safe(validUrl(item.link))}" target="_blank" rel="noopener noreferrer">Más información ↗</a>` : ""}
+      </article>`).join("")
+      : empty("El pizarrón está esperando novedades", "Acá aparecerán eventos, talleres, muestras, lanzamientos y convocatorias culturales de San Patricio del Chañar.", "✳");
+  }
+
+  function setActiveButtons(container, selector, activeButton) {
+    container.querySelectorAll(selector).forEach(button => {
+      const active = button === activeButton;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
   }
 
   $("#artistFilters").addEventListener("click", event => {
     const button = event.target.closest("[data-filter]");
     if (!button) return;
     activeDiscipline = button.dataset.filter;
-    $("#artistFilters").querySelectorAll("button").forEach(item => {
-      const active = item === button;
-      item.classList.toggle("active", active);
-      item.setAttribute("aria-pressed", String(active));
-    });
+    setActiveButtons($("#artistFilters"), "[data-filter]", button);
     renderArtists();
   });
+
   artistSearch.addEventListener("input", renderArtists);
+
   $(".notice-tabs").addEventListener("click", event => {
     const button = event.target.closest("[data-kind]");
     if (!button) return;
     activeNotice = button.dataset.kind;
-    $(".notice-tabs").querySelectorAll("button").forEach(item => {
-      const active = item === button;
-      item.classList.toggle("active", active);
-      item.setAttribute("aria-pressed", String(active));
-    });
+    setActiveButtons($(".notice-tabs"), "[data-kind]", button);
     renderNotices();
   });
+
   $("#dialogClose").addEventListener("click", () => dialog.close());
-  dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
+  dialog.addEventListener("click", event => {
+    if (event.target === dialog) dialog.close();
+  });
+
   const menuToggle = $("#menuToggle");
   const nav = $("#mainNav");
   menuToggle.addEventListener("click", () => {
@@ -84,8 +150,17 @@
     menuToggle.setAttribute("aria-label", open ? "Cerrar navegación" : "Abrir navegación");
   });
   nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-    nav.classList.remove("open"); menuToggle.setAttribute("aria-expanded", "false");
+    nav.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Abrir navegación");
   }));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav.classList.contains("open")) {
+      nav.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+    }
+  });
+
   $("#year").textContent = new Date().getFullYear();
   renderArtists();
   renderNotices();
