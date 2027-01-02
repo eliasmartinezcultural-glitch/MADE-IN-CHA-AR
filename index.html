@@ -7,11 +7,12 @@
   <meta name="description" content="Un pantallazo de la cultura de San Patricio del Chañar: música, danza, artes visuales, letras, escena y proyectos culturales.">
   <title>MADE IN CHÁÑAR — Cultura local</title>
   <meta name="application-name" content="MADE IN CHÁÑAR">
-  <meta name="version" content="1.4">
+  <meta name="version" content="1.5">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="editorial.css">
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -26,7 +27,7 @@
       <a href="#pizarron">Agenda</a>
     </nav>
     <a class="header-cta" href="#participar">Sumá tu proyecto <span>↗</span></a>
-    <span class="version-marker" aria-label="Versión 1.4 en desarrollo">v1.4 <i>PERFILES</i></span>
+    <span class="version-marker" aria-label="Versión 1.4 en desarrollo">v1.5 <i>EDICIÓN</i></span>
   </header>
 
   <main id="contenido">
@@ -43,6 +44,13 @@
         <span class="stamp-bottom">NEUQUÉN · PATAGONIA</span>
         <span class="stamp-star">✳</span>
       </div>
+    </section>
+
+    <section class="editorial-principles" aria-label="Criterios del proyecto">
+      <div><span>01</span><b>Identidad</b><small>La cultura hecha acá.</small></div>
+      <div><span>02</span><b>Memoria</b><small>Lo que somos y lo que fuimos.</small></div>
+      <div><span>03</span><b>Personas</b><small>Primero, quienes crean.</small></div>
+      <div><span>04</span><b>Territorio</b><small>Una mirada desde Chañar.</small></div>
     </section>
 
     <section class="discipline-section" id="disciplinas">
@@ -63,11 +71,11 @@
         <p>Conocé artistas, agrupaciones y proyectos de San Patricio del Chañar.</p>
       </div>
       <div class="people-tools">
-        <label class="search-box"><span aria-hidden="true">⌕</span><input id="artistSearch" type="search" placeholder="Buscar por nombre o disciplina…" autocomplete="off"></label>
+        <label class="search-box" role="search"><span aria-hidden="true">⌕</span><input id="artistSearch" type="search" aria-label="Buscar artistas y proyectos culturales" placeholder="Buscar por nombre o disciplina…" autocomplete="off"></label>
         <button class="show-all-filter active" id="showAllArtists" type="button">Ver todos</button>
       </div>
       <div class="artist-grid" id="artistGrid" aria-live="polite"></div>
-      <div class="people-foot"><span id="artistCount">Directorio cultural</span><span>PERFILES CON INFORMACIÓN DOCUMENTADA</span></div>
+      <div class="people-foot"><span id="artistCount" aria-live="polite">Directorio cultural</span><span>FUENTES Y ARCHIVO IDENTIFICADOS EN CADA PERFIL</span></div>
     </section>
 
     <section class="agenda-strip" id="pizarron">
@@ -85,7 +93,7 @@
   <footer class="site-footer">
     <a class="footer-brand" href="#">MADE IN <b>CHÁÑAR</b></a>
     <span>Una vidriera cultural de San Patricio del Chañar · Neuquén</span>
-    <span>© <span id="year"></span></span>
+    <span>© <span id="year"></span> · Ocarina Producciones</span>
   </footer>
 
   <dialog class="detail-dialog" id="detailDialog" aria-labelledby="dialogTitle">
