@@ -1,6 +1,12 @@
-# MADE IN CHÁÑAR
+# MADE IN CHÁÑAR — versión 1.1 ESTABLE
 
 Vidriera cultural independiente dedicada exclusivamente a exponentes y expresiones culturales de San Patricio del Chañar, Neuquén.
+
+## Estado de versión
+
+**v1.1 — estructura funcional inicial congelada.**
+
+Esta versión fija la arquitectura, el sistema visual y los comportamientos básicos. Las próximas incorporaciones de artistas, eventos, imágenes y novedades son actualizaciones de contenido y no requieren alterar la estructura estable.
 
 ## Criterio editorial
 
@@ -9,32 +15,42 @@ Vidriera cultural independiente dedicada exclusivamente a exponentes y expresion
 - No se publican perfiles, eventos ni datos sin información verificada o autorización.
 - Alcance territorial exclusivo: San Patricio del Chañar.
 - No se duplican registros para mostrarlos en distintas secciones.
+- Los registros con estado `draft` no se muestran al público; sólo se muestran registros `published`.
 
-## Arquitectura actual
+## Arquitectura
 
 - `index.html`: estructura semántica y secciones públicas.
-- `styles.css`: sistema visual responsive.
-- `data.js`: fuente central de contenidos.
-- `app.js`: búsqueda, filtros, renderizado y fichas.
+- `styles.css`: identidad visual, componentes y reglas responsive.
+- `data.js`: fuente central y única de contenidos.
+- `app.js`: validación básica, búsqueda, filtros, fichas y renderizado.
 
 ## Modelo de contenido
 
 ### Exponente cultural
 `id, name, discipline, category, short, description, image, video, contact, tags, status`
 
+Categorías admitidas: `musica`, `danza`, `artes-visuales`, `letras`, `escenicas`, `otras`.
+
 ### Pizarrón cultural
-`id, title, kind, label, description, date, dateLabel, venue, territory, expiresAt, status`
+`id, title, kind, label, description, date, dateLabel, venue, territory, expiresAt, link, status`
 
-Los registros se cargan una sola vez en `data.js`. La portada, filtros y fichas consumen esos mismos datos.
+Tipos admitidos: `evento`, `taller`, `novedad`, `convocatoria`. El campo `territory` debe ser exactamente `San Patricio del Chañar`.
 
-## Publicación y recepción
+## Reglas técnicas
 
-La web es estática y funciona en GitHub Pages. No incluye cuentas, base de datos ni publicación automática desde formularios. Las propuestas se reciben por correo y se incorporan luego de la revisión editorial. Esta limitación evita costos recurrentes y publicaciones sin control.
+- Sitio estático, sin cuentas ni backend.
+- Compatible con GitHub Pages.
+- Sin servicios pagos ni dependencias de ejecución externas.
+- Los registros se cargan una sola vez en `data.js`.
+- La búsqueda ignora diferencias de mayúsculas y acentos.
+- Los enlaces externos aceptan únicamente HTTP/HTTPS.
+- Diseño adaptable a escritorio, tabletas y móviles.
+- Respeta la preferencia del sistema por movimiento reducido.
 
-## Próximas etapas
+## Recepción y publicación
 
-1. Validación visual y funcional en GitHub Pages.
-2. Incorporar perfiles reales con material autorizado.
-3. Incorporar eventos y novedades verificadas.
-4. Mejorar la presentación audiovisual y el archivo cultural.
-5. Evaluar un flujo editorial de carga más cómodo sin perder el control de publicación.
+Las propuestas se reciben por el canal público de Instagram de Ocarina Producciones. El equipo editorial verifica la información, solicita autorización para el uso de materiales cuando corresponda y carga el registro con estado `published`. La web no publica automáticamente envíos de terceros.
+
+## Bloqueo de la versión
+
+La etiqueta pública `v1.1 ESTABLE` identifica esta línea base. Para introducir cambios estructurales posteriores se debe crear una nueva versión (1.2 o superior), probarla y recién entonces reemplazar la estable.
