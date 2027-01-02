@@ -110,3 +110,79 @@ img,svg,video,canvas{max-width:100%}
  .version-marker{right:50px;padding:3px 4px}
  .menu-toggle{min-width:34px}
 }
+
+
+/* v1.2 — dirección artística editorial: archivo vivo del territorio */
+:root{--serif:"Fraunces",Georgia,serif;--sans:"DM Sans",Arial,sans-serif;--mono:"IBM Plex Mono",monospace;--paper:#f1ecdf;--paper-deep:#e4dac8;--ink:#202821;--green:#203b32;--green-2:#365447;--rust:#b65338;--gold:#d9b66e;--blue:#3b5f83;--line:rgba(32,40,33,.2)}
+body{background-image:radial-gradient(rgba(32,40,33,.07) .55px,transparent .55px);background-size:5px 5px}
+.site-header{background:rgba(241,236,223,.95);border-bottom:1px solid rgba(32,40,33,.24)}
+.brand-mark{border-radius:3px;transform:rotate(-4deg);background:var(--green);color:var(--paper);border-color:var(--green)}
+.brand-mark span{color:var(--gold)}
+.brand-name{font-weight:600;letter-spacing:.16em}
+.brand-name small,.eyebrow,.card-kicker,.hero-foot,.art-side,.art-number,.section-bottom,.notice-footer,.footer-bottom{font-family:var(--mono);letter-spacing:.12em}
+h1,h2,.artist-info h3,.notice-card h3,.dialog-body h2{font-family:var(--serif);font-variation-settings:"SOFT" 35,"WONK" 1}
+.hero{min-height:650px;background:linear-gradient(112deg,rgba(241,236,223,.98) 0 53%,rgba(228,218,200,.68) 53% 100%)}
+.hero-copy{padding:20px 0}
+.hero h1{font-size:clamp(68px,9vw,124px);line-height:.9;max-width:700px}
+.hero h1 em{color:var(--green);font-style:italic;text-decoration:underline;text-decoration-color:var(--rust);text-decoration-thickness:2px;text-underline-offset:9px}
+.hero-lead{font-size:clamp(17px,1.7vw,21px);max-width:460px;color:#4e5a50}
+.hero-art{background:var(--blue);border-radius:48% 48% 2px 2px / 36% 36% 2px 2px;min-height:440px;box-shadow:14px 14px 0 var(--gold);transform:rotate(1.5deg)}
+.hero-art:before{background:repeating-linear-gradient(0deg,transparent 0 21px,rgba(255,255,255,.08) 22px 23px),repeating-linear-gradient(90deg,transparent 0 21px,rgba(255,255,255,.06) 22px 23px)}
+.art-sun{background:var(--rust);width:42%;left:29%;top:26%;box-shadow:0 0 0 13px rgba(217,182,110,.17),0 0 0 34px rgba(217,182,110,.1)}
+.art-disc{background:var(--gold);border-color:var(--paper);box-shadow:0 0 0 1px var(--paper)}
+.art-word{font-style:italic;text-shadow:2px 2px 0 rgba(0,0,0,.12)}
+.intro-strip{background:var(--green);color:var(--paper);position:relative}
+.intro-strip p:last-child{color:#e0ddcf}
+.intro-strip strong{color:var(--gold)}
+.section-scene{position:relative}
+.section-heading h2 em,.feature-copy h2 em{color:var(--rust)}
+.search-box{border-bottom:2px solid var(--green)}
+.filter-chip{border-radius:2px;font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.04em}
+.filter-chip.active,.filter-chip:hover{background:var(--rust);border-color:var(--rust)}
+.artist-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.artist-card{background:transparent;border-bottom:1px solid var(--line);box-shadow:none!important;transform:none!important;transition:background .25s}
+.artist-card:hover{background:rgba(217,182,110,.16)}
+.artist-visual{aspect-ratio:1.2/1;background:var(--green);border-radius:48% 48% 2px 2px / 28% 28% 2px 2px;overflow:hidden}
+.artist-visual:before{width:83%;border:1px solid rgba(241,236,223,.55);transform:rotate(17deg);border-radius:47% 53% 62% 38%}
+.artist-visual:after{width:57%;border:1px dashed rgba(241,236,223,.7);transform:rotate(-22deg);border-radius:50% 38% 52% 44%}
+.artist-visual span{font:600 clamp(38px,4vw,60px) var(--serif);font-style:italic;color:var(--gold)}
+.artist-card:nth-child(3n+2) .artist-visual{background:var(--rust);border-radius:3px 3px 48% 48% / 3px 3px 28% 28%}
+.artist-card:nth-child(3n+2) .artist-visual span{color:#f4e9d5}
+.artist-card:nth-child(3n) .artist-visual{background:var(--blue);border-radius:3px 48% 3px 48%}
+.artist-card:nth-child(3n) .artist-visual span{color:#e7c986}
+.artist-info{padding:18px 4px 22px}
+.artist-info h3{font-size:clamp(22px,2.2vw,30px);letter-spacing:-.04em;text-transform:uppercase}
+.artist-info p{font-size:11px;line-height:1.55;color:#62665c;max-width:330px}
+.artist-info .card-kicker{display:inline-block;padding:4px 7px;background:var(--paper-deep);color:var(--rust)}
+.card-arrow{font-size:20px}
+.empty-state{border:1px dashed rgba(32,40,33,.35);background:rgba(228,218,200,.3)}
+.notice-section{background:var(--blue);position:relative;overflow:hidden}
+.notice-section:before{content:"CH";position:absolute;right:-.02em;top:-.32em;font:700 clamp(180px,32vw,480px)/1 var(--serif);color:rgba(241,236,223,.055);pointer-events:none}
+.notice-section>*{position:relative}
+.notice-top h2 em{color:var(--gold)}
+.notice-tab{border-radius:2px;font-family:var(--mono);text-transform:uppercase;font-size:9px}
+.notice-tab.active,.notice-tab:hover{background:var(--gold);border-color:var(--gold);color:#203b32}
+.notice-card{background:rgba(25,48,65,.7);border:1px solid rgba(241,236,223,.22);border-radius:2px;min-height:210px}
+.notice-card h3{font-size:28px}
+.notice-card .card-kicker{color:var(--gold)}
+.feature-section{background:var(--paper-deep)}
+.feature-image{background:var(--rust);border-radius:2px;min-height:430px}
+.feature-frame{border:1px solid #f1ecdf;color:#f1ecdf;transform:rotate(-7deg)}
+.feature-frame:before{border-color:rgba(241,236,223,.5)}
+.feature-frame b{color:var(--gold)}
+.feature-frame i{color:var(--gold)}
+.image-caption{color:#f5e8d8}
+.participate{background:var(--green);position:relative;overflow:hidden}
+.participate:after{content:"✳";position:absolute;right:5%;top:-.45em;font-size:clamp(150px,25vw,330px);color:rgba(241,236,223,.06);pointer-events:none}
+.participate>*{position:relative;z-index:1}
+.participate h2 em{color:var(--gold)}
+.participate-mark{border-radius:2px;transform:rotate(-7deg);font-style:italic}
+.button-light{border-radius:2px}
+.site-footer{background:#17251f}
+.footer-brand{font-family:var(--serif);font-style:italic}
+.detail-dialog{border:1px solid var(--green);border-radius:2px}
+.dialog-body .dialog-meta{font-family:var(--mono)}
+.dialog-body .dialog-links a{color:var(--rust)}
+@media(max-width:760px){.hero{background:linear-gradient(180deg,var(--paper) 0 58%,var(--paper-deep) 58% 100%)}.hero-art{border-radius:44% 44% 2px 2px / 25% 25% 2px 2px}.artist-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.hero h1{font-size:clamp(58px,16vw,86px)}.hero-art{min-height:300px;box-shadow:8px 8px 0 var(--gold)}.artist-info h3{font-size:21px}.feature-image{border-radius:2px}.notice-section:before{font-size:200px;top:-.1em}}
+@media(max-width:360px){.artist-grid{grid-template-columns:minmax(0,1fr)}.artist-visual{aspect-ratio:1.45/1}}
