@@ -120,15 +120,16 @@
     });
   }
 
-  $("#artistFilters").addEventListener("click", event => {
+  $("#disciplineGrid").addEventListener("click", event => {
     const button = event.target.closest("[data-filter]");
     if (!button) return;
     activeDiscipline = button.dataset.filter;
-    setActiveButtons($("#artistFilters"), "[data-filter]", button);
+    $("#disciplineGrid").querySelectorAll("[data-filter]").forEach(tile => tile.classList.toggle("selected", tile === button));
     renderArtists();
   });
 
   artistSearch.addEventListener("input", renderArtists);
+  $("#showAllArtists").addEventListener("click", () => { activeDiscipline = "all"; $("#disciplineGrid").querySelectorAll("[data-filter]").forEach(tile => tile.classList.remove("selected")); renderArtists(); });
 
   $(".notice-tabs").addEventListener("click", event => {
     const button = event.target.closest("[data-kind]");
@@ -143,24 +144,8 @@
     if (event.target === dialog) dialog.close();
   });
 
-  const menuToggle = $("#menuToggle");
   const nav = $("#mainNav");
-  menuToggle.addEventListener("click", () => {
-    const open = nav.classList.toggle("open");
-    menuToggle.setAttribute("aria-expanded", String(open));
-    menuToggle.setAttribute("aria-label", open ? "Cerrar navegación" : "Abrir navegación");
-  });
-  nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-    nav.classList.remove("open");
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute("aria-label", "Abrir navegación");
-  }));
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && nav.classList.contains("open")) {
-      nav.classList.remove("open");
-      menuToggle.setAttribute("aria-expanded", "false");
-    }
-  });
+  nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => nav.classList.remove("open")));
 
   $("#year").textContent = new Date().getFullYear();
   renderArtists();
