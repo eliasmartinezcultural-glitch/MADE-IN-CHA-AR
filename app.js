@@ -37,6 +37,12 @@
   );
 
   function renderArtists() {
+    const countByCategory = Object.fromEntries((DATA.disciplines || []).map(d => [d.id, publishedArtists().filter(p => p.category === d.id).length]));
+    $("#disciplineGrid").querySelectorAll("[data-filter]").forEach(tile => {
+      const count = countByCategory[tile.dataset.filter] || 0;
+      const small = tile.querySelector("small");
+      if (small) small.textContent = count ? `${count} ${count === 1 ? "perfil documentado" : "perfiles documentados"}` : "Espacio para sumar proyectos";
+    });
     const query = normalize(artistSearch.value);
     const list = publishedArtists().filter(person => {
       const searchText = normalize([
@@ -124,12 +130,14 @@
     const button = event.target.closest("[data-filter]");
     if (!button) return;
     activeDiscipline = button.dataset.filter;
-    $("#disciplineGrid").querySelectorAll("[data-filter]").forEach(tile => tile.classList.toggle("selected", tile === button));
+    $("#disciplineGrid").querySelectorAll("[data-filter]").forEach(tile => { const active = tile === button; tile.classList.toggle("selected", active); tile.setAttribute("aria-pressed", String(active)); });
+    $("#showAllArtists").classList.remove("active");
     renderArtists();
+    $("#escena").scrollIntoView({behavior:"smooth",block:"start"});
   });
 
   artistSearch.addEventListener("input", renderArtists);
-  $("#showAllArtists").addEventListener("click", () => { activeDiscipline = "all"; $("#disciplineGrid").querySelectorAll("[data-filter]").forEach(tile => tile.classList.remove("selected")); renderArtists(); });
+  $("#showAllArtists").addEventListener("click", () => { activeDiscipline = "all"; $("#disciplineGrid").querySelectorAll("[data-filter]").forEach(tile => { tile.classList.remove("selected"); tile.setAttribute("aria-pressed","false"); }); $("#showAllArtists").classList.add("active"); renderArtists(); });
 
   $(".notice-tabs").addEventListener("click", event => {
     const button = event.target.closest("[data-kind]");
