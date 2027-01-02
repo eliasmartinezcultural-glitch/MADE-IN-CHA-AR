@@ -3,7 +3,7 @@
    No inventar perfiles, eventos, fechas, lugares ni contactos. */
 window.MADE_IN_CHANAR = {
   config: {
-    version: "1.4",
+    version: "1.5",
     versionStatus: "development",
     name: "MADE IN CHÁÑAR",
     territory: "San Patricio del Chañar",
