@@ -119,7 +119,7 @@
       <article class="profile-detail">
         ${hero}
         <div class="profile-detail-inner">
-          <div class="profile-meta-line"><span>${isArchive ? "REGISTRO DE ARCHIVO" : "EXponente CULTURAL"}</span><span>SAN PATRICIO DEL CHAÑAR · NEUQUÉN</span></div>
+          <div class="profile-meta-line"><span>${isArchive ? "REGISTRO DE ARCHIVO" : "EXPONENTE CULTURAL"}</span><span>SAN PATRICIO DEL CHAÑAR · NEUQUÉN</span></div>
           <section class="profile-section profile-story"><div class="profile-section-heading"><span>01 / PRESENTACIÓN</span><h3>Una historia que merece ser contada.</h3></div><div class="profile-prose">${paragraphs.map(paragraph => `<p>${safe(paragraph)}</p>`).join("")}</div></section>
           ${renderGallery(person)}
           ${worksBlock}
