@@ -1,10 +1,10 @@
-# MADE IN CHÁÑAR — versión 1.1 ESTABLE
+# MADE IN CHÁÑAR — versión 1.1.1 ESTABLE
 
 Vidriera cultural independiente dedicada exclusivamente a exponentes y expresiones culturales de San Patricio del Chañar, Neuquén.
 
 ## Estado de versión
 
-**v1.1 — estructura funcional inicial congelada.**
+**v1.1.1 — estructura funcional y responsive congelada.**
 
 Esta versión fija la arquitectura, el sistema visual y los comportamientos básicos. Las próximas incorporaciones de artistas, eventos, imágenes y novedades son actualizaciones de contenido y no requieren alterar la estructura estable.
 
@@ -53,4 +53,4 @@ Las propuestas se reciben por el canal público de Instagram de Ocarina Producci
 
 ## Bloqueo de la versión
 
-La etiqueta pública `v1.1 ESTABLE` identifica esta línea base. Para introducir cambios estructurales posteriores se debe crear una nueva versión (1.2 o superior), probarla y recién entonces reemplazar la estable.
+La etiqueta pública `v1.1.1 BASE ESTABLE` identifica esta línea base. Para introducir cambios estructurales posteriores se debe crear una nueva versión (1.2 o superior), probarla y recién entonces reemplazar la estable.
