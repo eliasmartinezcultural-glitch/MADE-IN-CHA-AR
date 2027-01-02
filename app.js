@@ -68,13 +68,14 @@
     const image = validUrl(person.image);
     const video = externalLink(person.video, "Ver material audiovisual");
     const contact = externalLink(person.contact, "Contacto y redes");
+    const source = externalLink(person.source, "Consultar fuente pública");
     $("#dialogContent").innerHTML = `
       <div class="dialog-body">
         <span class="card-kicker">${safe(person.discipline || "Exponente cultural")}</span>
         <h2 id="dialogTitle">${safe(person.name)}</h2>
         ${image ? `<img class="dialog-image" src="${safe(image)}" alt="Imagen de ${safe(person.name)}">` : ""}
         <p>${safe(person.description || person.short || "")}</p>
-        <div class="dialog-links">${video}${contact}</div>
+        <div class="dialog-links">${video}${contact}${source}</div>
       </div>`;
     if (!dialog.open) dialog.showModal();
   }
