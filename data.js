@@ -7,7 +7,7 @@ window.MADE_IN_CHANAR = {
     territory: "San Patricio del Chañar",
     province: "Neuquén",
     editorialPolicy: "Recepción abierta con revisión editorial",
-    contactEmail: "ocarina.producciones@gmail.com"
+    contactChannel: "Instagram de Ocarina Producciones"
   },
   disciplines: [
     { id: "musica", label: "Música" },
