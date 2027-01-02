@@ -20,20 +20,113 @@ window.MADE_IN_CHANAR = {
     { id: "otras", label: "Otras expresiones" }
   ],
   artists: [
-    /* {
-      id: "identificador-unico",
-      name: "Nombre público",
-      discipline: "Música",
-      category: "musica",
-      short: "Presentación breve para la tarjeta.",
-      description: "Presentación ampliada del exponente.",
-      image: "https://...",
-      video: "https://...",
-      contact: "https://...",
-      tags: ["rock", "solista"],
-      status: "draft" // cambiar a published tras revisión y autorización
-    } */
-  ],
+  {
+    "id": "larva",
+    "name": "LARVA",
+    "discipline": "Música · Rock",
+    "category": "musica",
+    "short": "Banda de rock formada en San Patricio del Chañar en 1999.",
+    "description": "Proyecto de rock nacido en San Patricio del Chañar en 1999. Su recorrido incluye producción discográfica y presentaciones dentro y fuera de la provincia. Una nota de 2026 documenta la grabación de un sexto álbum; la actividad y los canales de contacto actuales deben confirmarse directamente con la banda.",
+    "tags": [
+      "rock",
+      "banda",
+      "archivo vivo"
+    ],
+    "source": "https://chanardigital.com.ar/articulo/2026/09/larva-vuelve-al-ruedo-con-seis-nuevas-canciones-en-pazamano-y-pazatiempo.php",
+    "status": "published"
+  },
+  {
+    "id": "los-monos",
+    "name": "LOS MONOS",
+    "discipline": "Música · Rock",
+    "category": "musica",
+    "short": "Banda chañarense con lanzamiento de su primer disco documentado en 2026.",
+    "description": "Formación identificada como banda chañarense en una cobertura de junio de 2026, donde se informó sobre su primer disco y una presentación compartida con Larva en San Patricio del Chañar. Perfil inicial basado en esa referencia pública; integrantes, repertorio y contacto quedan pendientes de confirmación.",
+    "tags": [
+      "rock",
+      "banda",
+      "primer disco"
+    ],
+    "source": "https://www.chanardigital.com.ar/articulo/2026/06/larva-y-los-monos-encienden-la-noche-chanarense-a-puro-rock.php",
+    "status": "published"
+  },
+  {
+    "id": "la-yunta",
+    "name": "LA YUNTA",
+    "discipline": "Danza · Folklore",
+    "category": "danza",
+    "short": "Agrupación de danzas folklóricas con presencia documentada en la escena cultural local.",
+    "description": "Agrupación de danzas folklóricas vinculada a la actividad cultural de San Patricio del Chañar. Aparece en registros de celebraciones locales y en la programación cultural de la localidad. Dirección, integrantes, clases y vías de contacto requieren actualización directa.",
+    "tags": [
+      "danza",
+      "folklore",
+      "agrupación"
+    ],
+    "source": "https://www.neuqueninforma.gob.ar/noticias/2026/02/10/255111-san-patricio-del-chanar-se-prepara-para-la-fiesta-del-pelon",
+    "status": "published"
+  },
+  {
+    "id": "elisa-collivati",
+    "name": "ELISA COLLIVATI",
+    "discipline": "Artes visuales · Muralismo",
+    "category": "artes-visuales",
+    "short": "Artista y docente local; participó en un mural colectivo realizado con mosaiquismo en 2025.",
+    "description": "Artista y docente de San Patricio del Chañar. Una cobertura de marzo de 2025 la identifica entre las participantes de un mural colectivo realizado con técnica de mosaiquismo. Esta ficha registra esa participación documentada; otras obras, proyectos y contacto quedan pendientes de confirmación.",
+    "tags": [
+      "artes visuales",
+      "mosaiquismo",
+      "mural"
+    ],
+    "source": "https://www.c7neuquen.com.ar/san-patricio-del-chanar-artistas-locales-crean-un-mural-por-el-dia-de-la-memoria/",
+    "status": "published"
+  },
+  {
+    "id": "valeria-flores",
+    "name": "VALERIA FLORES",
+    "discipline": "Artes visuales · Muralismo",
+    "category": "artes-visuales",
+    "short": "Artista y docente local; participó en un mural colectivo realizado con mosaiquismo en 2025.",
+    "description": "Artista y docente de San Patricio del Chañar. En marzo de 2025 participó en un mural colectivo de mosaiquismo impulsado desde el ámbito cultural municipal. La ficha se limita a esa referencia pública y no presume actividad, disponibilidad ni contacto actual.",
+    "tags": [
+      "artes visuales",
+      "mosaiquismo",
+      "mural"
+    ],
+    "source": "https://www.c7neuquen.com.ar/san-patricio-del-chanar-artistas-locales-crean-un-mural-por-el-dia-de-la-memoria/",
+    "status": "published"
+  },
+  {
+    "id": "marisa-martinez",
+    "name": "MARISA MARTÍNEZ",
+    "discipline": "Artes visuales · Muralismo",
+    "category": "artes-visuales",
+    "short": "Artista y docente local; participó en un mural colectivo realizado con mosaiquismo en 2025.",
+    "description": "Artista y docente de San Patricio del Chañar. Una nota de marzo de 2025 la menciona entre las participantes de un mural colectivo realizado con técnica de mosaiquismo. Se incorporará más información cuando pueda verificarse con la propia artista.",
+    "tags": [
+      "artes visuales",
+      "mosaiquismo",
+      "mural"
+    ],
+    "source": "https://www.c7neuquen.com.ar/san-patricio-del-chanar-artistas-locales-crean-un-mural-por-el-dia-de-la-memoria/",
+    "status": "published"
+  },
+  {
+    "id": "archivo-arte-vinos-2010",
+    "name": "ARTE & VINOS · ARCHIVO 2010",
+    "discipline": "Artes visuales · Archivo",
+    "category": "artes-visuales",
+    "short": "Registro documental de artistas locales que participaron del ciclo cultural de Bodega Familia Schroeder.",
+    "description": "Memoria documental de la apertura del ciclo Arte & Vinos en 2010. La cobertura de época menciona a Elva Elissetche, Ramón Muñoz, Mónica Ardaiz, Trinidad Álvarez, Sergio Ruiz, Gastón Pereira y Horacio Sánchez como artistas locales convocados para exponer durante el ciclo. Este registro conserva una referencia histórica: no confirma actividad actual, continuidad de los proyectos ni datos de contacto.",
+    "tags": [
+      "archivo",
+      "memoria cultural",
+      "artes visuales",
+      "2010"
+    ],
+    "source": "https://www.lmneuquen.com/el-chanar-abrio-el-ciclo-arte-vinos-la-bodega-familia-schroeder-n56517",
+    "status": "published"
+  }
+],
   notices: [
     /* {
       id: "identificador-unico",
