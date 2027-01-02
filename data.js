@@ -3,8 +3,8 @@
    No inventar perfiles, eventos, fechas, lugares ni contactos. */
 window.MADE_IN_CHANAR = {
   config: {
-    version: "1.1.1",
-    versionStatus: "stable",
+    version: "1.2",
+    versionStatus: "development",
     name: "MADE IN CHÁÑAR",
     territory: "San Patricio del Chañar",
     province: "Neuquén",
