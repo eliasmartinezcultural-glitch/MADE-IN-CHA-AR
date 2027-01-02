@@ -110,6 +110,112 @@ window.MADE_IN_CHANAR = {
     "source": "https://www.c7neuquen.com.ar/san-patricio-del-chanar-artistas-locales-crean-un-mural-por-el-dia-de-la-memoria/",
     "status": "published"
   }
+,
+    {
+      "id": "elva-elissetche",
+      "name": "ELVA ELISSETCHE",
+      "discipline": "Cerámica · hierro · madera · óleo",
+      "category": "artes-visuales",
+      "short": "Archivo documental · ciclo Arte & Vinos · 2010",
+      "description": "Artista local cuya muestra inauguró el ciclo Arte & Vinos en 2010. La cobertura de época describe diez obras realizadas en cerámica, hierro, madera y óleo. Esta ficha conserva una referencia histórica; su actividad y contacto actuales no están verificados.",
+      "tags": [
+        "archivo",
+        "memoria cultural",
+        "2010"
+      ],
+      "source": "https://www.lmneuquen.com/el-chanar-abrio-el-ciclo-arte-vinos-la-bodega-familia-schroeder-n56517",
+      "status": "published"
+    },
+    {
+      "id": "ramon-munoz",
+      "name": "RAMÓN MUÑOZ",
+      "discipline": "Artes visuales · Archivo 2010",
+      "category": "artes-visuales",
+      "short": "Archivo documental · ciclo Arte & Vinos · 2010",
+      "description": "Mencionado por la prensa en 2010 entre los artistas locales convocados para exponer en el ciclo Arte & Vinos de San Patricio del Chañar. La fuente no detalla obras ni disciplina específica; su actividad actual no está verificada.",
+      "tags": [
+        "archivo",
+        "memoria cultural",
+        "2010"
+      ],
+      "source": "https://www.lmneuquen.com/el-chanar-abrio-el-ciclo-arte-vinos-la-bodega-familia-schroeder-n56517",
+      "status": "published"
+    },
+    {
+      "id": "monica-ardaiz",
+      "name": "MÓNICA ARDAIZ",
+      "discipline": "Artes visuales · Archivo 2010",
+      "category": "artes-visuales",
+      "short": "Archivo documental · ciclo Arte & Vinos · 2010",
+      "description": "Mencionada por la prensa en 2010 entre los artistas locales convocados para exponer en el ciclo Arte & Vinos de San Patricio del Chañar. La fuente no detalla obras ni disciplina específica; su actividad actual no está verificada.",
+      "tags": [
+        "archivo",
+        "memoria cultural",
+        "2010"
+      ],
+      "source": "https://www.lmneuquen.com/el-chanar-abrio-el-ciclo-arte-vinos-la-bodega-familia-schroeder-n56517",
+      "status": "published"
+    },
+    {
+      "id": "trinidad-alvarez",
+      "name": "TRINIDAD ÁLVAREZ",
+      "discipline": "Artes visuales · Archivo 2010",
+      "category": "artes-visuales",
+      "short": "Archivo documental · ciclo Arte & Vinos · 2010",
+      "description": "Mencionada por la prensa en 2010 entre los artistas locales convocados para exponer en el ciclo Arte & Vinos de San Patricio del Chañar. La fuente no detalla obras ni disciplina específica; su actividad actual no está verificada.",
+      "tags": [
+        "archivo",
+        "memoria cultural",
+        "2010"
+      ],
+      "source": "https://www.lmneuquen.com/el-chanar-abrio-el-ciclo-arte-vinos-la-bodega-familia-schroeder-n56517",
+      "status": "published"
+    },
+    {
+      "id": "sergio-ruiz",
+      "name": "SERGIO RUIZ",
+      "discipline": "Artes visuales · Archivo 2010",
+      "category": "artes-visuales",
+      "short": "Archivo documental · ciclo Arte & Vinos · 2010",
+      "description": "Mencionado por la prensa en 2010 entre los artistas locales convocados para exponer en el ciclo Arte & Vinos de San Patricio del Chañar. La fuente no detalla obras ni disciplina específica; su actividad actual no está verificada.",
+      "tags": [
+        "archivo",
+        "memoria cultural",
+        "2010"
+      ],
+      "source": "https://www.lmneuquen.com/el-chanar-abrio-el-ciclo-arte-vinos-la-bodega-familia-schroeder-n56517",
+      "status": "published"
+    },
+    {
+      "id": "gaston-pereira",
+      "name": "GASTÓN PEREIRA",
+      "discipline": "Artes visuales · Archivo 2010",
+      "category": "artes-visuales",
+      "short": "Archivo documental · ciclo Arte & Vinos · 2010",
+      "description": "Mencionado por la prensa en 2010 entre los artistas locales convocados para exponer en el ciclo Arte & Vinos de San Patricio del Chañar. La fuente no detalla obras ni disciplina específica; su actividad actual no está verificada.",
+      "tags": [
+        "archivo",
+        "memoria cultural",
+        "2010"
+      ],
+      "source": "https://www.lmneuquen.com/el-chanar-abrio-el-ciclo-arte-vinos-la-bodega-familia-schroeder-n56517",
+      "status": "published"
+    },
+    {
+      "id": "horacio-sanchez",
+      "name": "HORACIO SÁNCHEZ",
+      "discipline": "Artes visuales · Archivo 2010",
+      "category": "artes-visuales",
+      "short": "Archivo documental · ciclo Arte & Vinos · 2010",
+      "description": "Mencionado por la prensa en 2010 entre los artistas locales convocados para exponer en el ciclo Arte & Vinos de San Patricio del Chañar. La fuente no detalla obras ni disciplina específica; su actividad actual no está verificada.",
+      "tags": [
+        "archivo",
+        "memoria cultural",
+        "2010"
+      ],
+      "source": "https://www.lmneuquen.com/el-chanar-abrio-el-ciclo-arte-vinos-la-bodega-familia-schroeder-n56517",
+      "status": "published"
+    }
 ],
   notices: [
     /* {
