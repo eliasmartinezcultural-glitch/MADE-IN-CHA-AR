@@ -1,4 +1,4 @@
-# MADE IN CHÁÑAR — versión 1.4
+# MADE IN CHÁÑAR — versión 1.5
 
 Vidriera cultural independiente dedicada exclusivamente a exponentes, obras y expresiones culturales de San Patricio del Chañar, Neuquén.
 
@@ -13,6 +13,7 @@ La experiencia debe reconocer a cada artista con cuidado y respeto. No se invent
 - **v1.1.1**: base estructural histórica conservada en `stable/v1.1.1`.
 - **v1.3**: portada breve multidispositivo, puertas por disciplina, directorio y agenda.
 - **v1.4**: perfiles editoriales ampliados, ventana de lectura de gran formato, galería visual, obras, video y enlaces sociales opcionales.
+- **v1.5**: capa de diseño editorial, criterios visibles del proyecto, mejoras de accesibilidad y corrección del inicio de la aplicación cuando la agenda no incluye filtros.
 
 La rama de trabajo es `main`. La rama `stable/v1.1.1` se conserva sin modificaciones.
 
@@ -20,6 +21,7 @@ La rama de trabajo es `main`. La rama `stable/v1.1.1` se conserva sin modificaci
 
 - `index.html`: portada, navegación y contenedor de la ventana de perfiles.
 - `styles.css`: identidad visual, tarjetas, perfiles amplios y adaptación responsive.
+- `editorial.css`: refinamiento visual de portada, principios editoriales, tarjetas y detalles responsive.
 - `data.js`: fuente central de contenidos y metadatos editoriales.
 - `app.js`: búsqueda, filtros, fichas, validación de enlaces, galería y reproducción de videos compatibles.
 
@@ -82,6 +84,13 @@ Tipos admitidos: `evento`, `taller`, `novedad`, `convocatoria`. El campo `territ
 ## Recepción y publicación
 
 Las propuestas se reciben por el canal público de Instagram de Ocarina Producciones. El equipo editorial verifica la información, solicita autorización para el uso de materiales cuando corresponda y carga el registro con estado `published`. La web no publica automáticamente envíos de terceros.
+
+## Auditoría técnica v1.5
+
+- El filtro opcional de agenda se inicializa solo cuando existe su contenedor; su ausencia ya no interrumpe el arranque del directorio.
+- La portada comunica cuatro principios editoriales: identidad, memoria, personas y territorio.
+- Se amplió la jerarquía visual sin sumar dependencias de ejecución ni servicios pagos.
+- Se mantienen las reglas de publicación: ninguna imagen, biografía, obra, fecha o contacto se completa con material inventado.
 
 ## Próxima etapa editorial
 
