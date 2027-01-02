@@ -68,22 +68,68 @@
     );
   }
 
+  function youtubeEmbed(url) {
+    const href = validUrl(url);
+    if (!href) return "";
+    try {
+      const parsed = new URL(href);
+      let id = "";
+      if (parsed.hostname === "youtu.be") id = parsed.pathname.slice(1);
+      if (["youtube.com","www.youtube.com","m.youtube.com"].includes(parsed.hostname)) {
+        id = parsed.searchParams.get("v") || (parsed.pathname.startsWith("/embed/") ? parsed.pathname.split("/")[2] : "");
+      }
+      if (!/^[a-zA-Z0-9_-]{11}$/.test(id)) return "";
+      return "https://www.youtube-nocookie.com/embed/" + id;
+    } catch { return ""; }
+  }
+
+  function renderGallery(person) {
+    const gallery = Array.isArray(person.gallery) ? person.gallery : [];
+    const works = Array.isArray(person.works) ? person.works : [];
+    const media = [
+      ...gallery.filter(item => item && validUrl(item.image)).map(item => ({ image:item.image, title:item.title || "", caption:item.caption || "" })),
+      ...works.filter(item => item && validUrl(item.image)).map(item => ({ image:item.image, title:item.title || "", caption:item.description || "" }))
+    ];
+    if (!media.length) return "";
+    return `<section class="profile-section profile-gallery-section">
+      <div class="profile-section-heading"><span>02 / OBRA Y REGISTRO VISUAL</span><h3>Una mirada a su trabajo.</h3></div>
+      <div class="profile-gallery">${media.map(item => `<figure><img src="${safe(validUrl(item.image))}" alt="${safe(item.title || "Registro visual")}" loading="lazy" decoding="async">${item.title || item.caption ? `<figcaption>${item.title ? `<strong>${safe(item.title)}</strong>` : ""}${item.caption ? `<span>${safe(item.caption)}</span>` : ""}</figcaption>` : ""}</figure>`).join("")}</div>
+    </section>`;
+  }
+
   function showArtist(id) {
     const person = publishedArtists().find(item => item.id === id);
     if (!person) return;
     const image = validUrl(person.image);
-    const video = externalLink(person.video, "Ver material audiovisual");
-    const contact = externalLink(person.contact, "Contacto y redes");
-    const source = externalLink(person.source, "Consultar fuente pública");
+    const video = youtubeEmbed(person.video || person.featuredVideo);
+    const videoLink = externalLink(person.video || person.featuredVideo, "Abrir video en su plataforma");
+    const contact = externalLink(person.contact, "Contacto");
+    const source = externalLink(person.source, "Ver referencia documental");
+    const socials = Array.isArray(person.socials) ? person.socials.filter(item => item && validUrl(item.url)) : [];
+    const works = Array.isArray(person.works) ? person.works.filter(item => item && (item.title || item.description || item.link)) : [];
+    const paragraphs = text(person.description || person.short).split(/\n{2,}/).map(part => part.trim()).filter(Boolean);
+    const isArchive = (person.tags || []).some(tag => normalize(tag).includes("archivo"));
+    const hero = image
+      ? `<div class="profile-cover has-image"><img src="${safe(image)}" alt="Imagen de ${safe(person.name)}" decoding="async"><div class="profile-cover-shade"></div><div class="profile-cover-copy"><span>${safe(person.discipline || "EXPRESIÓN CULTURAL")}</span><h2 id="dialogTitle">${safe(person.name)}</h2><p>${safe(person.short || "")}</p></div></div>`
+      : `<div class="profile-cover profile-cover-art"><div class="profile-orbit"></div><span class="profile-cover-index">MADE IN CHÁÑAR · PERFIL CULTURAL</span><div class="profile-cover-copy"><span>${safe(person.discipline || "EXPRESIÓN CULTURAL")}</span><h2 id="dialogTitle">${safe(person.name)}</h2><p>${safe(person.short || "")}</p></div></div>`;
+    const worksBlock = works.length ? `<section class="profile-section"><div class="profile-section-heading"><span>03 / PRODUCCIONES</span><h3>Obras y proyectos.</h3></div><div class="profile-works">${works.map(work => `<article><span class="work-mark">✳</span><div><h4>${safe(work.title || "Proyecto")}</h4>${work.description ? `<p>${safe(work.description)}</p>` : ""}${externalLink(work.link,"Conocer más")}</div></article>`).join("")}</div></section>` : "";
+    const videoBlock = video ? `<section class="profile-section"><div class="profile-section-heading"><span>04 / EN MOVIMIENTO</span><h3>Escuchá, mirá, descubrí.</h3></div><div class="profile-video"><iframe src="${safe(video)}" title="Video de ${safe(person.name)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>${videoLink ? `<div class="profile-video-link">${videoLink}</div>` : ""}</section>` : "";
+    const socialBlock = socials.length ? `<section class="profile-section"><div class="profile-section-heading"><span>05 / ENLACES</span><h3>Seguí su trabajo.</h3></div><div class="profile-socials">${socials.map(item => externalLink(item.url,item.label || item.platform || "Visitar enlace")).join("")}</div></section>` : "";
     $("#dialogContent").innerHTML = `
-      <div class="dialog-body">
-        <span class="card-kicker">${safe(person.discipline || "Exponente cultural")}</span>
-        <h2 id="dialogTitle">${safe(person.name)}</h2>
-        ${image ? `<img class="dialog-image" src="${safe(image)}" alt="Imagen de ${safe(person.name)}">` : ""}
-        <p>${safe(person.description || person.short || "")}</p>
-        <div class="dialog-links">${video}${contact}${source}</div>
-      </div>`;
+      <article class="profile-detail">
+        ${hero}
+        <div class="profile-detail-inner">
+          <div class="profile-meta-line"><span>${isArchive ? "REGISTRO DE ARCHIVO" : "EXponente CULTURAL"}</span><span>SAN PATRICIO DEL CHAÑAR · NEUQUÉN</span></div>
+          <section class="profile-section profile-story"><div class="profile-section-heading"><span>01 / PRESENTACIÓN</span><h3>Una historia que merece ser contada.</h3></div><div class="profile-prose">${paragraphs.map(paragraph => `<p>${safe(paragraph)}</p>`).join("")}</div></section>
+          ${renderGallery(person)}
+          ${worksBlock}
+          ${videoBlock}
+          ${socialBlock}
+          <footer class="profile-footer"><div><span>MADE IN CHÁÑAR</span><p>Una vidriera para reconocer, compartir y acercar la cultura de nuestra localidad.</p></div><div class="profile-footer-links">${contact}${source}</div></footer>
+        </div>
+      </article>`;
     if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
   }
 
   function formatDate(item) {
