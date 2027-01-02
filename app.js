@@ -185,13 +185,18 @@
   artistSearch.addEventListener("input", renderArtists);
   $("#showAllArtists").addEventListener("click", () => { activeDiscipline = "all"; $("#disciplineGrid").querySelectorAll("[data-filter]").forEach(tile => { tile.classList.remove("selected"); tile.setAttribute("aria-pressed","false"); }); $("#showAllArtists").classList.add("active"); renderArtists(); });
 
-  $(".notice-tabs").addEventListener("click", event => {
-    const button = event.target.closest("[data-kind]");
-    if (!button) return;
-    activeNotice = button.dataset.kind;
-    setActiveButtons($(".notice-tabs"), "[data-kind]", button);
-    renderNotices();
-  });
+  // La portada actual no incluye pestañas de agenda. El listener debe ser opcional:
+  // una sección secundaria ausente nunca puede detener el resto de la aplicación.
+  const noticeTabs = $(".notice-tabs");
+  if (noticeTabs) {
+    noticeTabs.addEventListener("click", event => {
+      const button = event.target.closest("[data-kind]");
+      if (!button) return;
+      activeNotice = button.dataset.kind;
+      setActiveButtons(noticeTabs, "[data-kind]", button);
+      renderNotices();
+    });
+  }
 
   $("#dialogClose").addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", event => {
