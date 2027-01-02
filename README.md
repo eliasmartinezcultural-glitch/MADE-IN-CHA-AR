@@ -27,7 +27,7 @@ Esta versión fija la arquitectura, el sistema visual y los comportamientos bás
 ## Modelo de contenido
 
 ### Exponente cultural
-`id, name, discipline, category, short, description, image, video, contact, tags, status`
+`id, name, discipline, category, short, description, image, video, contact, source, tags, status`
 
 Categorías admitidas: `musica`, `danza`, `artes-visuales`, `letras`, `escenicas`, `otras`.
 
@@ -51,6 +51,6 @@ Tipos admitidos: `evento`, `taller`, `novedad`, `convocatoria`. El campo `territ
 
 Las propuestas se reciben por el canal público de Instagram de Ocarina Producciones. El equipo editorial verifica la información, solicita autorización para el uso de materiales cuando corresponda y carga el registro con estado `published`. La web no publica automáticamente envíos de terceros.
 
-## Bloqueo de la versión
+## Fuentes y archivo editorial\n\nLos perfiles iniciales se basan en referencias públicas enlazadas en cada ficha. Las fuentes documentan hechos y participaciones en fechas concretas; no implican que el proyecto siga activo ni que sus integrantes o contactos estén actualizados. Las fichas sin contacto directo se mantienen sin datos de contacto inventados.\n\n## Bloqueo de la versión
 
 La etiqueta pública `v1.1.1 BASE ESTABLE` identifica esta línea base. Para introducir cambios estructurales posteriores se debe crear una nueva versión (1.2 o superior), probarla y recién entonces reemplazar la estable.
