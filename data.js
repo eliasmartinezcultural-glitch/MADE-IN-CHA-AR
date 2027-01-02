@@ -109,22 +109,6 @@ window.MADE_IN_CHANAR = {
     ],
     "source": "https://www.c7neuquen.com.ar/san-patricio-del-chanar-artistas-locales-crean-un-mural-por-el-dia-de-la-memoria/",
     "status": "published"
-  },
-  {
-    "id": "archivo-arte-vinos-2010",
-    "name": "ARTE & VINOS · ARCHIVO 2010",
-    "discipline": "Artes visuales · Archivo",
-    "category": "artes-visuales",
-    "short": "Registro documental de artistas locales que participaron del ciclo cultural de Bodega Familia Schroeder.",
-    "description": "Memoria documental de la apertura del ciclo Arte & Vinos en 2010. La cobertura de época menciona a Elva Elissetche, Ramón Muñoz, Mónica Ardaiz, Trinidad Álvarez, Sergio Ruiz, Gastón Pereira y Horacio Sánchez como artistas locales convocados para exponer durante el ciclo. Este registro conserva una referencia histórica: no confirma actividad actual, continuidad de los proyectos ni datos de contacto.",
-    "tags": [
-      "archivo",
-      "memoria cultural",
-      "artes visuales",
-      "2010"
-    ],
-    "source": "https://www.lmneuquen.com/el-chanar-abrio-el-ciclo-arte-vinos-la-bodega-familia-schroeder-n56517",
-    "status": "published"
   }
 ],
   notices: [
