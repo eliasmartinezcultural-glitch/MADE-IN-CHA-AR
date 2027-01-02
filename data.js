@@ -1,9 +1,9 @@
-/* MADE IN CHÁÑAR v1.1 — fuente central y única de contenidos.
+/* MADE IN CHÁÑAR v1.4 — fuente central y única de contenidos.
    Para publicar: completar un registro, verificar datos y asignar status "published".
    No inventar perfiles, eventos, fechas, lugares ni contactos. */
 window.MADE_IN_CHANAR = {
   config: {
-    version: "1.3",
+    version: "1.4",
     versionStatus: "development",
     name: "MADE IN CHÁÑAR",
     territory: "San Patricio del Chañar",
